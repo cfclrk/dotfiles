@@ -933,14 +933,3 @@
               ("C-t a" . jest-test-run-all-tests)  ; whole package
               ("C-t r" . jest-test-rerun-test)     ; repeat last run
               ("C-t d" . cfclrk/jest-test-debug-run-at-point)))
-
-;;; Work
-
-(use-package splash
-  :ensure (splash :repo "~/Work/stonehenge"
-                  :files ("development/emacs/splash.el"))
-  :config
-  (setq splash-stonehenge-dir (expand-file-name "~/Work/stonehenge"))
-  (setq splash-website-dir (expand-file-name "~/Work/Website")))
-
-(load (expand-file-name "work.el" user-emacs-directory))
