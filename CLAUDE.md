@@ -12,8 +12,7 @@ Most of the repository is dedicated to Emacs configuration.
 
 1. **dotfiles/** - Shell and tool configurations that symlink to `~/`
 
-   - `.zshrc`, `.bashrc`, `.profile`, `.zprofile` - Shell startup files
-   - `.functions.sh` - Custom shell functions
+   - `.zshrc`, `.bashrc`, `.bash_profile`, `.zprofile` - Shell startup files
    - `.tmux.conf` - Tmux configuration
    - `.emacs-profiles.el` - Chemacs2 profile selector
 

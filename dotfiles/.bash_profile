@@ -2,10 +2,6 @@
 
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
-HISTCONTROL=ignoreboth  # Ignore duplicate lines in the history
-HISTSIZE=1000
-HISTFILESIZE=2000
-
 paths=($HOME/bin
        $HOME/.local/bin
        $HOME/.cargo/bin
@@ -27,7 +23,7 @@ PATH=$(go env GOPATH)/bin:$PATH
 
 # pyenv
 if command -v pyenv > /dev/null; then
-   eval "$(pyenv init -)"
+   eval "$(pyenv init - bash)"
    eval "$(pyenv virtualenv-init -)"
 fi
 

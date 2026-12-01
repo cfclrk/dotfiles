@@ -13,8 +13,8 @@ for f in $dotFiles; do
        "$HOME/$f"
 done
 
-# Now we have a ~/.profile. Source it to update $PATH.
-. ~/.profile
+# Now we have a ~/.bash_profile. Source it to update $PATH.
+. ~/.bash_profile
 
 # ~/bin
 mkdir -p ~/bin
