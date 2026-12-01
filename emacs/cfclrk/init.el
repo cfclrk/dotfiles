@@ -823,35 +823,6 @@
   :custom
   (js-indent-level 2))
 
-;;;; Kotlin
-
-(use-package kotlin-ts-mode
-  :mode "\\.kts?\\'"
-  :hook (kotlin-ts-mode . lsp-deferred)
-  :init
-  (unless (treesit-language-available-p 'kotlin)
-    (treesit-install-language-grammar 'kotlin)))
-
-;;;; PHP
-
-(use-package php-mode
-  :hook ((php-mode . lsp)
-         (php-mode . smartparens-mode)
-         (php-mode . php-cs-fixer-format-on-save-mode)))
-
-(use-package phpunit
-  :after php-mode
-  :bind (:map php-mode-map
-              ("C-t c" . phpunit-current-class)
-              ("C-t t" . phpunit-current-test)))
-
-(use-package php-cs-fixer-format
-  :after php-mode
-  :ensure (php-cs-fixer-format
-           :host github
-           :depth nil
-           :repo "cfclrk/php-cs-fixer-format"))
-
 ;;;; Python
 
 (use-package python-ts-mode
