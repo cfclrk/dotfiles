@@ -38,6 +38,3 @@ cask "1password-cli"
 # Downloads a .pkg file in to $(brew --prefix)/Caskroom/basictex/, need to
 # manually run it
 cask "basictex"
-
-cask "cljstyle"
-cask "zprint"

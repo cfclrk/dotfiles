@@ -6,13 +6,17 @@
     bash -c "$(curl -sSL https://raw.githubusercontent.com/cfclrk/dotfiles/master/bootstrap.sh)"
   #+end_src
 
-  Install oh-my-zsh.
-
-  Change default shell to fish:
+  Install ghostty and fish.
 
   #+begin_src sh
-    chsh -s /opt/homebrew/bin/fish
+    brew install fish
   #+end_src
+
+  Set fish as the default shell in ghostty. Press `C-,` and add:
+
+  #+begin_example
+    command = /opt/homebrew/bin/fish --login --interactive
+  #+end_example
 
   Run the command =emacs= from the terminal and pin the icon to the dock.
 
