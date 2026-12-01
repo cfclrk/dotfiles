@@ -38,7 +38,7 @@ end
 # Ruby
 # -----------------------------------------------------------------------------
 
-function uninstall_gems
+function ruby-uninstall-gems
     for gem in (gem list --no-versions)
         gem uninstall $gem -aIx
     end
@@ -76,22 +76,7 @@ function clear_aws
     set -e AWS_PROFILE
 end
 
-function export-aws --description "Export credentials from a profile in ~/.aws/credentials"
-    set profile "\[$argv[1]\]"
-    set creds (grep "$profile" -A 3 ~/.aws/credentials \
-        | tail -n 3 \
-        | string match -r '.+' \
-        | string trim \
-        | string split = \
-        | string trim)
-    set -gx (echo $creds[1] | tr '[:lower:]' '[:upper:]') (echo $creds[2])
-    set -gx (echo $creds[3] | tr '[:lower:]' '[:upper:]') (echo $creds[4])
-    if test (count $creds) -eq 6
-        set -gx (echo $creds[5] | tr '[:lower:]' '[:upper:]') (echo $creds[6])
-    end
-end
-
-function clear-bucket --description "Clear one S3 bucket"
+function clear-s3-bucket --description "Clear one S3 bucket"
     set bucket $argv[1]
     test -z "$argv[1]"; and echo "Error: arg1 must be a string"; and return 1
 
@@ -107,23 +92,6 @@ function clear-bucket --description "Clear one S3 bucket"
         set_color green
         echo "$bucket is empty." set_color normal
     end
-end
-
-function clear-buckets --description "Clear all S3 buckets matching a prefix"
-    test -z "$argv[1]"; and echo "Error: arg1 must be a string"; and return 1
-    set prefix $argv[1]
-
-    # To filter to those buckets that start with prefix
-    set buckets (aws s3api list-buckets \
-        | jq -r --arg prefix $prefix \
-        '.Buckets[] | select(.Name | startswith($prefix)).Name')
-
-    echo "Matched buckets:"
-    for bucket in $buckets
-        echo " - $bucket"
-    end
-
-    echo $buckets | xargs -n 1 -P (count $buckets) -I {} fish -c 'clearBucket {}'
 end
 
 function sso --description "Set credentials for an AWS account using AWS SSO"
@@ -163,40 +131,3 @@ end
 
 alias k kubectl
 alias kn "kubectl config set-context (kubectl config current-context) --namespace"
-
-function kEnvVars --description "Get all env vars for service"
-    set serviceName $argv[1]
-    kubectl get configmap \
-        "$serviceName-config" \
-        -n staging \
-        -o go-template='{{range $k, $v := .data}}{{$k}}={{$v}}{{"\n"}}{{end}}'
-end
-
-# Azure
-# -----------------------------------------------------------------------------
-
-function kvAll --description "All Keyvault keys and secrets"
-    set secretIds (az keyvault secret list \
-        --vault-name $argv[1] \
-        --query "[].id" -o tsv)
-    for i in $secretIds
-        set val (az keyvault secret show --id $i --query "value" -o tsv)
-        echo ""
-        echo $i
-        printf "%b\n" "$val"
-    end
-end
-
-function getVmLimit --description "Get a quota limit in the given region"
-    set location $argv[1]
-    set limit (az vm list-usage \
-        --location $location \
-        -o json \
-        | jq -r '.[] | select(.localName == "Total Regional vCPUs") | .limit')
-    echo "$location: $limit"
-end
-
-function getAllVmLimits --description "Get all Total Region vCPU limits"
-    set locations (az account list-locations | jq -r '.[].name')
-    echo $locations | xargs -n 1 -P (count $locations) -I {} fish -c 'getVmLimit {}'
-end
