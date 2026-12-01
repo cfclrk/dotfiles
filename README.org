@@ -16,9 +16,8 @@
     enaple sharing with 1Password
   - Run any command (`op vault list`) to trigger a signin using Touch ID.
 
-  Run the command =emacs= from the terminal and pin the icon to the dock.
-
-  Install Emacs
+  Install Emacs. Follow the provided directions to copy Emacs.app into
+  `Applications/`.
 
 #+begin_src sh
   brew trust d12frosted/emacs-plus
