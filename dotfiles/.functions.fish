@@ -1,45 +1,3 @@
-function fish_prompt --description 'Defines the prompt'
-    # Save the return status of the last command
-    set stat $status
-
-    if not set -q __fish_prompt_normal
-        set -g __fish_prompt_normal (set_color yellow)
-    end
-
-    if not set -q __fish_color_blue
-        set -g __fish_color_blue (set_color -o blue)
-    end
-
-    if not set -q __fish_color_red
-        set -g __fish_color_red (set_color -o red)
-    end
-
-    if not set -q __fish_color_time
-        set -g __fish_color_time (set_color -o brmagenta)
-    end
-
-    # Set the color for the status depending on the value
-    set __fish_color_status (set_color -o green)
-    if test $stat -gt 0
-        set __fish_color_status (set_color -o red)
-    end
-
-    if not set -q __fish_prompt_cwd
-        set -g __fish_prompt_cwd (set_color black)
-    end
-
-    printf '%s[%s]%s %s%s %s(%s) \f\r%s$%s ' \
-    "$__fish_color_time" \
-    (date "+%H:%M:%S") \
-    "$__fish_prompt_normal" \
-    "$__fish_prompt_cwd" \
-    "$PWD" \
-    "$__fish_color_status" \
-    "$stat" \
-    "$__fish_color_red" \
-    "$__fish_prompt_normal"
-end
-
 function s-line
     test -z "$argv[1]"; and echo "Error [s-line]: arg1 must be a string"; and return 1
     set line $argv[1]
@@ -103,11 +61,7 @@ end
 # -----------------------------------------------------------------------------
 
 function newenv --description "Destroy and re-create a venv"
-    deactivate && \
-        rm -rf .venv && \
-        python -m venv .venv && \
-        source .venv/bin/activate.fish && \
-        pip install -U pip setuptools
+    deactivate && rm -rf .venv && python -m venv .venv && source .venv/bin/activate.fish && pip install -U pip setuptools
 end
 
 # AWS
@@ -143,12 +97,15 @@ function clear-bucket --description "Clear one S3 bucket"
 
     echo "Checking bucket $bucket"
     set objects (aws s3api list-objects-v2 --bucket $bucket --delimiter /)
-    if count $objects > /dev/null
-        set_color red; echo "$bucket has objects. Deleting..."; set_color normal
+    if count $objects >/dev/null
+        set_color red
+        echo "$bucket has objects. Deleting..."
+        set_color normal
         aws s3api delete-bucket-policy --bucket $bucket
         aws s3 rm --recursive --only-show-errors s3://$bucket
     else
-        set_color green; echo "$bucket is empty." set_color normal
+        set_color green
+        echo "$bucket is empty." set_color normal
     end
 end
 
