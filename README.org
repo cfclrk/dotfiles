@@ -18,6 +18,14 @@
 
   Run the command =emacs= from the terminal and pin the icon to the dock.
 
+  Install Emacs
+
+#+begin_src sh
+  brew trust d12frosted/emacs-plus
+  brew tap d12frosted/emacs-plus
+  brew install emacs-plus --with-xwidgets
+#+end_src
+
 * System Settings
 
   - [ ] General -> AutoFill from, use 1Password
