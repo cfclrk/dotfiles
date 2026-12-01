@@ -376,14 +376,6 @@
                               magit-insert-local-branches
                               magit-insert-remote-branches)))
 
-;; Credentials are stored in ~/.authinfo
-;; (use-package forge
-;;   :after magit
-;;   :hook (after-save . magit-after-save-refresh-status)
-;;   :config
-;;   (setq forge-owned-accounts '(("cfclrk" . nil)
-;;                                ("cclark-splash" . nil))))
-
 ;;;; github-browse-file
 
 (use-package github-browse-file
@@ -700,7 +692,7 @@
   :config
   ;; This should probably be project-local.
   (setq lsp-css-experimental-custom-data
-      '("/Users/cclark/Projects/codenotes/css/lsp_tailwind_custom_data.json"))
+        '("/Users/cclark/Projects/codenotes/css/lsp_tailwind_custom_data.json"))
   :custom
   css-indent-offset 2)
 

@@ -21,13 +21,7 @@
   :after markdown-mode
   ;; TODO: bind C-c C-z to markdown-live-preview-switch-to-output
   :bind (:map markdown-mode-command-map
-              ("g" . grip-mode))
-  :config
-  (require 'auth-source)
-  (let ((credential (auth-source-user-and-password
-                     "api.github.com" "cclark-splash^forge")))
-    (setq grip-github-user (car credential)
-          grip-github-password (cadr credential))))
+              ("g" . grip-mode)))
 
 ;;;; markdown
 
@@ -71,7 +65,7 @@
              :host github
              :repo "ardumont/markdown-toc"
              :fork (:host github
-                    :repo "cfclrk/markdown-toc"))
+                          :repo "cfclrk/markdown-toc"))
   :bind (:map markdown-toc-mode-map
               ("M-." . markdown-toc-follow-link))
   :config

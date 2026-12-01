@@ -124,23 +124,5 @@ before running all tests."
   (with-output-to-temp-buffer "*elisp-out*"
     (princ (eval-last-sexp nil))))
 
-(defun splash-deftest ()
-  "Replace t alias in test files."
-  (interactive)
-  (goto-char (point-min))
-  (search-forward "[clojure.test :as t]")
-  (replace-match "[clojure.test :refer [deftest testing is]]")
-
-  (while (search-forward "t/deftest" nil t)
-    (replace-match "deftest"))
-
-  (goto-char (point-min))
-  (while (search-forward "t/testing" nil t)
-    (replace-match "testing"))
-
-  (goto-char (point-min))
-  (while (search-forward "t/is" nil t)
-    (replace-match "is")))
-
 (provide 'init-functions)
 ;;; init-functions.el ends here

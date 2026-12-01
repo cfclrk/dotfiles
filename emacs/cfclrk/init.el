@@ -837,15 +837,11 @@
               ("C-t t" . phpunit-current-test)))
 
 (use-package php-cs-fixer-format
-  :after (php-mode splash)
+  :after php-mode
   :ensure (php-cs-fixer-format
            :host github
            :depth nil
-           :repo "cfclrk/php-cs-fixer-format")
-  :config
-  (setq php-cs-fixer-format-arguments
-        (list "--config"
-              (concat splash-website-dir "/.php-cs-fixer.php"))))
+           :repo "cfclrk/php-cs-fixer-format"))
 
 ;;;; Python
 

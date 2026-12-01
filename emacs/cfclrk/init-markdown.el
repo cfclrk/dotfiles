@@ -65,18 +65,6 @@
 ;; you edit source blocks in another buffer (similar to org-edit-special)
 (use-package edit-indirect)
 
-(use-package grip-mode
-  :after markdown-mode
-  ;; TODO: bind C-c C-z to markdown-live-preview-switch-to-output
-  :bind (:map markdown-mode-command-map
-              ("g" . grip-mode))
-  :config
-  (require 'auth-source)
-  (let ((credential (auth-source-user-and-password
-                     "api.github.com" "cclark-splash^forge")))
-    (setq grip-github-user (car credential)
-          grip-github-password (cadr credential))))
-
 (use-package markdown-toc
   :after markdown-mode
   :ensure (markdown-toc
