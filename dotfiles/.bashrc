@@ -30,7 +30,6 @@ shopt -s checkwinsize
 [ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
 
 . ~/bin/colors.sh
-. ~/.bash_aliases
 . ~/.functions.sh
 if [ -e ~/.extras.sh ]; then
     . ~/.extras.sh
