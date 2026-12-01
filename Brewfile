@@ -32,7 +32,7 @@ brew "typescript-language-server"
 brew "uv"
 brew "xmlstarlet"
 
-cask "font-roboto-mono-nerd-font"
+cask "font-roboto-mono"
 
 # Downloads a .pkg file in to $(brew --prefix)/Caskroom/basictex/, need to
 # manually run it
