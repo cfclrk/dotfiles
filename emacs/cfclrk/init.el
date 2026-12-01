@@ -574,6 +574,15 @@
 (add-hook 'prog-mode-hook 'hs-minor-mode)
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
 
+;;;; project
+
+(use-package project
+  :ensure nil
+  :init
+  ;; Use C-c p instead of the default C-x p as the project prefix key.
+  (keymap-unset ctl-x-map "p" t)
+  (keymap-global-set "C-c p" project-prefix-map))
+
 ;;;; rainbow-delimiters
 
 (use-package rainbow-delimiters)
