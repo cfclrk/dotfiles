@@ -12,9 +12,15 @@
 
   - Enable CLI integragration. Open the 1Password desktop app, go to Settings >
     Developer, and turn on /Integrate with 1Password CLI/.
-  - Run any command (`op vault list`) to trigger a signin flow.
+  - In Settings -> Privacy & Security -> Files & Folders, select Ghostty and
+    enaple sharing with 1Password
+  - Run any command (`op vault list`) to trigger a signin using Touch ID.
 
   Run the command =emacs= from the terminal and pin the icon to the dock.
+
+* System Settings
+
+  - [ ] General -> AutoFill from, use 1Password
 
 * iTerm2
 

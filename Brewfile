@@ -1,6 +1,7 @@
 tap "hashicorp/tap", trusted: true
 tap "clojure-lsp/brew", trusted: true
 
+brew "1password-cli"
 brew "awscli"
 brew "clojure-lsp/brew/clojure-lsp-native"
 brew "coreutils"
@@ -31,7 +32,7 @@ brew "typescript-language-server"
 brew "uv"
 brew "xmlstarlet"
 
-cask "1password-cli"
+
 
 # Downloads a .pkg file in to $(brew --prefix)/Caskroom/basictex/, need to
 # manually run it

@@ -70,7 +70,7 @@ chmod 700 ~/.gnupg
 GPG_SIGNING_KEY="7D9725559B0BC823"
 if ! gpg --list-secret-keys --keyid-format=long 2>/dev/null | grep -q "$GPG_SIGNING_KEY"; then
     echo "GPG signing key not found. Importing from 1Password..."
-    op item get "GPG Private Key (cfclrk)" --fields notesPlain | gpg --import
+    op read "op://Personal/GPG Private Key cfclrk/notesPlain" | gpg --import
 fi
 
 # Tmux
