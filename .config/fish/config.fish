@@ -62,5 +62,8 @@ if not set -q TMUX
     end
 end
 
-alias md5sum "md5 -r"
-source ~/.functions.fish
+if status is-interactive
+    # Kubernetes
+    abbr -a k kubectl
+    abbr -a kn "kubectl config set-context (kubectl config current-context) --namespace"
+end

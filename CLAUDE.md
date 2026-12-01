@@ -13,7 +13,7 @@ Most of the repository is dedicated to Emacs configuration.
 1. **dotfiles/** - Shell and tool configurations that symlink to `~/`
 
    - `.zshrc`, `.bashrc`, `.profile`, `.zprofile` - Shell startup files
-   - `.functions.sh`, `.functions.fish` - Custom shell functions
+   - `.functions.sh` - Custom shell functions
    - `.tmux.conf` - Tmux configuration
    - `.emacs-profiles.el` - Chemacs2 profile selector
 
@@ -48,11 +48,12 @@ When making changes to Emacs configuration, edit files in `emacs/cfclrk/` (they 
 
 ## Shell Configuration
 
-### Fish Shell (Primary Shell)
+### Fish Shell (Primary interactive shell)
 
 Fish configuration:
 
-- `dotfiles/.functions.fish` - Fish-specific functions
+- `.config/fish/config.fish` - Main fish configuration
+- `.config/fish/functions/` - Fish functions, one per file (autoloaded)
 
 ### Zsh
 
