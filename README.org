@@ -1,22 +1,18 @@
 * Usage
 
-  Install Homebrew. Then:
-
-  #+begin_src sh
-    bash -c "$(curl -sSL https://raw.githubusercontent.com/cfclrk/dotfiles/master/bootstrap.sh)"
-  #+end_src
-
-  Install ghostty and fish.
-
-  #+begin_src sh
-    brew install fish
-  #+end_src
-
-  Set fish as the default shell in ghostty. Press `C-,` and add:
+  Install Homebrew, ghostty, and fish. In ghostty, set fish as the default
+  shell. Press `C-,` and add:
 
   #+begin_example
     command = /opt/homebrew/bin/fish --login --interactive
   #+end_example
+
+  Install [1Password](https://1password.com/downloads/mac). The setup script
+  uses it.
+
+  - Enable CLI integragration. Open the 1Password desktop app, go to Settings >
+    Developer, and turn on /Integrate with 1Password CLI/.
+  - Run any command (`op vault list`) to trigger a signin flow.
 
   Run the command =emacs= from the terminal and pin the icon to the dock.
 
