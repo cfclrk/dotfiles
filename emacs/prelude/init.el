@@ -285,9 +285,9 @@ TODO: display current font size in prompt."
   ;; "M-x whitespace-toggle-options L"
   (whitespace-toggle-options '(lines-tail))
 
-    ;; I don't like that prelude overrode C-h f to run godoc-at-point
-    (define-key go-mode-map (kbd "C-h f") 'counsel-describe-function)
-    (global-set-key (kbd "s-g") 'godoc-at-point)
+  ;; I don't like that prelude overrode C-h f to run godoc-at-point
+  (define-key go-mode-map (kbd "C-h f") 'counsel-describe-function)
+  (global-set-key (kbd "s-g") 'godoc-at-point)
 
   (add-hook 'before-save-hook #'lsp-format-buffer t t)
   (add-hook 'before-save-hook #'lsp-organize-imports t t))
@@ -352,9 +352,7 @@ TODO: display current font size in prompt."
 
 (defun my-python-mode-hook ()
   "Customize `python-mode'."
-  (prelude-require-packages '(pipenv
-                              pyenv-mode
-                              python-pytest))
+  (prelude-require-packages '(python-pytest))
 
   (setq python-pytest-executable "pytest -s")
 
@@ -383,21 +381,10 @@ TODO: display current font size in prompt."
   (whitespace-mode +1)
 
   (subword-mode +1)
-  (eldoc-mode +1)
-
-  (require 'pyenv-mode))
+  (eldoc-mode +1))
 
 (add-hook 'python-mode-hook 'my-python-mode-hook)
 (add-hook 'python-mode-hook #'lsp-deferred)
-
-;; ;; Set pyenv version whenever switching projects with C-c p p.
-;; (defun projectile-pyenv-mode-set ()
-;;   "Set pyenv version matching project name."
-;;   (let ((project (projectile-project-name)))
-;;     (if (member project (pyenv-mode-versions))
-;;         (pyenv-mode-set project)
-;;       (pyenv-mode-unset))))
-;; (add-hook 'projectile-after-switch-project-hook 'projectile-pyenv-mode-set)
 
 ;; TODO: get rid of this. For some reason my setup.cfg stuff is not being used
 ;; correctly.
@@ -656,7 +643,7 @@ TODO: display current font size in prompt."
 
 (require 'yasnippet)
 (setq yas-indent-line 'fixed) ;; probably do this in a yaml-mode-hook
-;(load (f-join user-emacs-directory "snippets/aws-snippets/aws-snippets.el"))
+;; (load (f-join user-emacs-directory "snippets/aws-snippets/aws-snippets.el"))
 (yas-global-mode t)
 
 ;;; init.el ends here

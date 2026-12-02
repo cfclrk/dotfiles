@@ -224,7 +224,7 @@ See: https://stackoverflow.com/questions/6133799"
 (fset 'yes-or-no-p 'y-or-n-p)
 
 ;; Show line numbers in any text or prog mode.
-; (add-hook 'text-mode-hook #'display-line-numbers-mode)
+                                        ; (add-hook 'text-mode-hook #'display-line-numbers-mode)
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
 
 ;; Make shell scripts executable when saved
@@ -759,7 +759,7 @@ FN, CHECKER, PROPERTY as documented in flycheck-checker-get."
 
 (use-package treemacs
   :config
-  ;(treemacs-resize-icons 18)
+                                        ;(treemacs-resize-icons 18)
   )
 
 ;;;; toml-mode
@@ -1009,7 +1009,7 @@ FN, CHECKER, PROPERTY as documented in flycheck-checker-get."
   (local-set-key "C-c C-k" 'eval-buffer))
 
 (add-hook 'emacs-lisp-mode-hook #'my/lisp-mode-hook)
-;(add-hook 'emacs-lisp-mode-hook #'my/emacs-lisp-mode-hook)
+                                        ;(add-hook 'emacs-lisp-mode-hook #'my/emacs-lisp-mode-hook)
 
 ;;;; Golang
 
@@ -1160,8 +1160,6 @@ FN, CHECKER, PROPERTY as documented in flycheck-checker-get."
               ("C-t t" . python-pytest-function)
               ("C-t f" . python-pytest-file)
               ("C-t l" . python-pytest-last-failed)))
-
-(use-package pyenv-mode)
 
 ;; LSP using the pyright language server
 (use-package lsp-pyright

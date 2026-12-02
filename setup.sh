@@ -80,12 +80,6 @@ if [[ ! -d ~/.tmux/plugins/tpm ]]; then
     git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 fi
 
-# Pyenv
-mkdir -p ~/.pyenv
-ln -svf \
-   "$DOTFILES_DIR/.pyenv/default_packages" \
-   ~/.pyenv/default-packages
-
 # Global NPM packages
 npm_packages=(
     @agentclientprotocol/claude-agent-acp

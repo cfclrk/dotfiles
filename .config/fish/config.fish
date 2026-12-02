@@ -39,12 +39,6 @@ if not set -q TMUX
         jenv init - | source
     end
 
-    # pyenv for python - this prepends to $PATH
-    if command -v pyenv >/dev/null
-        pyenv init - fish | source
-        pyenv virtualenv-init - | source
-    end
-
     # pyinstaller options for python binaries
     set -gx PYTHON_CONFIGURE_OPTS --enable-framework
 end
