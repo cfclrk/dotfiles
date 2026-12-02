@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+# Start Emacs with the chemacs2 "minimal" profile. Exists so that $EDITOR can
+# be a single command with no arguments, which some programs require.
+
+exec "${EMACS:-emacs}" --with-profile minimal "$@"

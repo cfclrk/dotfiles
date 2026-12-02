@@ -1,5 +1,6 @@
 (("default" . ((user-emacs-directory . "~/emacs/cfclrk")))
  ("cfclrk" . ((user-emacs-directory . "~/emacs/cfclrk")))
+ ("minimal" . ((user-emacs-directory . "~/emacs/minimal")))
  ("emacs-29" . ((user-emacs-directory . "~/emacs/emacs-29")))
  ("doom" . ((user-emacs-directory . "~/emacs/doomemacs")))
  ("min-elpaca" . ((user-emacs-directory . "~/emacs/min-elpaca")))
