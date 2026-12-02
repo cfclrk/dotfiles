@@ -1,3 +1,4 @@
 command = /opt/homebrew/bin/fish --login --interactive
 font-family = Roboto Mono
 font-size = 18
+macos-option-as-alt = left
