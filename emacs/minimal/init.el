@@ -27,6 +27,12 @@
         mac-option-modifier 'super
         mac-function-modifier 'hyper))
 
+;; Take focus when launched from a terminal (e.g. as emacsclient's
+;; ALTERNATE_EDITOR)
+(when (eq window-system 'ns)
+  (add-hook 'window-setup-hook
+            (lambda () (select-frame-set-input-focus (selected-frame)))))
+
 (tool-bar-mode -1)
 (blink-cursor-mode -1)
 (global-auto-revert-mode t)

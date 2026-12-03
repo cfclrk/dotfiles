@@ -1,9 +1,13 @@
 if not set -q TMUX
 
-    # NOTE: Fish doesn't allow variables in commands, so to use EDITOR, run
-    # "eval $EDITOR"
     set -gx EMACS emacs
-    set -gx EDITOR emacs-minimal
+
+    # Quit this one with M-x server-edit (C-x #)
+    set -gx EDITOR emacsclient
+
+    # emacsclient uses ALTERNATE_EDITOR if there was a problem. Quit this one
+    # with M-x save-buffers-kill-terminal (C-x C-c)
+    set -gx ALTERNATE_EDITOR "$EMACS --with-profile minimal"
 
     /opt/homebrew/bin/brew shellenv | source
 

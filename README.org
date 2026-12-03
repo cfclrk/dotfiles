@@ -19,11 +19,11 @@
   Install Emacs. Follow the provided directions to copy Emacs.app into
   `Applications/`.
 
-#+begin_src sh
-  brew trust d12frosted/emacs-plus
-  brew tap d12frosted/emacs-plus
-  brew install emacs-plus --with-xwidgets
-#+end_src
+  #+begin_src sh
+    brew trust d12frosted/emacs-plus
+    brew tap d12frosted/emacs-plus
+    brew install emacs-plus --with-xwidgets
+  #+end_src
 
 * System Settings
 
@@ -43,16 +43,19 @@
    - `prefix` + <kbd>I</kbd>: Install plugins
    - `prefix` + <kbd>U</kbd>: Update plugins
 
-** pyenv
+** Python
 
    #+begin_src sh
-     pyenv install -l             # List all downloadable Python versions
-     pyenv install 3.7.0          # Download and install Python 3.7.0
-     pyenv virtualenv 3.7.0 foo   # Create a virtual env with Python 3.7.0
-     pyenv local foo              # Use 'foo' virtual env in current dir
-     pyenv global foo             # Use 'foo' env unless otherwise specified
-     pyenv versions               # List installed Pythons and virtual envs
-     pyenv version                # Show current Python/virtualenv and why
+     uv python list          # List available versions
+     uv python install 3.15  # Download a python version
+   #+end_src
+
+** Emacs
+
+*** Start a specific profile
+
+   #+begin_src sh
+     emacs --with-profile minimal
    #+end_src
 
 ** Ruby

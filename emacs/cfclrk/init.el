@@ -51,6 +51,16 @@
         mac-option-modifier 'super
         mac-function-modifier 'hyper))
 
+;; Start a server so emacsclient ($EDITOR) can open files here. Wait until
+;; packages are loaded so visited files get full setup.
+(require 'server)
+(add-hook 'elpaca-after-init-hook
+          (lambda () (unless (server-running-p) (server-start))))
+
+;; Raise Emacs and give it focus when emacsclient opens a file
+(add-hook 'server-switch-hook
+          (lambda () (select-frame-set-input-focus (selected-frame))))
+
 (tool-bar-mode -1)
 (blink-cursor-mode -1)
 (global-auto-revert-mode t)
