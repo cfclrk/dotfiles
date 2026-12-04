@@ -29,14 +29,15 @@
 
 * System Settings
 
-  - [ ] General -> AutoFill from, use 1Password
-
-* iTerm2
-
-  Open iTerm2 and go to Settings -> General -> Settings and tell it to
-
-  - Load preferences from the iTerm2 file in this repo
-  - Save changes when quitting
+  - General -> AutoFill & Passwords -> Autofill from
+    - Passwords: off
+    - 1Password: on
+  - General -> AutoFill & Passwords -> Verification codes
+    - Delete After Use: On
+    - Set Up Codes In: 1Password
+  - Privacy & Security -> Full Disk Access
+    - NOTE: You can drag and drop apps in here
+    - Emacs, Ghostty, Rex
 
 * Notes
 
