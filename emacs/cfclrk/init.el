@@ -419,7 +419,7 @@
 (use-package environ
   :ensure (environ
            :host github
-           :repo "cfclrk/environ"
+           :repo "~/Projects/emacs/environ"
            :depth nil)
   :config
   (setq environ-dir (expand-file-name "~/.env/")))
@@ -492,15 +492,6 @@
   (magit-diff-refine-hunk 'all)
   (magit-save-repository-buffers 'dontask))
 
-;;;; github-browse-file
-
-(use-package github-browse-file
-  :ensure (github-browse-file
-           :host github
-           :repo "cfclrk/github-browse-file")
-  :bind (("C-h g" . github-browse-file)
-         ("C-h y" . github-browse-file-copy-url)))
-
 ;;;; graphql-mode
 
 (use-package graphql-mode
@@ -550,7 +541,8 @@
 ;;;; pants-mode
 
 (use-package pants-mode
-  :ensure (pants-mode :repo "~/Projects/emacs-pants-mode/"))
+  :ensure (pants-mode
+           :repo "~/Projects/emacs/emacs-pants-mode/"))
 
 ;;;; pdf-tools
 

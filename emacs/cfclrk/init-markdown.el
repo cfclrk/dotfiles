@@ -50,7 +50,7 @@
   :after markdown-mode
   :ensure (markdown-xwidget
            :host github
-           :repo "cfclrk/markdown-xwidget"
+           :repo "~/Projects/emacs/markdown-xwidget"
            :files (:defaults "resources")
            :depth nil)
   :bind (:map markdown-mode-command-map
@@ -64,13 +64,6 @@
 ;; edit-inderect is required to use C-c ' (markdown-edit-code-block), which lets
 ;; you edit source blocks in another buffer (similar to org-edit-special)
 (use-package edit-indirect)
-
-(use-package markdown-toc
-  :after markdown-mode
-  :ensure (markdown-toc
-           :host github
-           :repo "cfclrk/markdown-toc"
-           :depth nil))
 
 (provide 'init-markdown)
 ;;; init-markdown.el ends here
