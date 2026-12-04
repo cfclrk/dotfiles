@@ -24,15 +24,7 @@ Most of the repository is dedicated to Emacs configuration.
 
 3. **bin/** - Utility scripts that symlink to `~/bin`
 
-   - `use` - Script for managing environment switching
-   - `ssm` - AWS Systems Manager helper
-   - `delete_buckets` - AWS S3 bucket cleanup utility
-
 4. **.config/** - XDG configuration directory
-
-   - `clojure/` - Clojure CLI tools configuration
-   - `clj-kondo/` - Clojure linter configuration
-   - `git/` - Git configuration files
 
 ### Working with the Primary Emacs Config (cfclrk)
 
@@ -60,3 +52,9 @@ The zsh configuration uses oh-my-zsh. Key files:
 
 - `dotfiles/.zshrc` - Main zsh configuration
 - `dotfiles/.zprofile` - Zsh profile (runs on login shells)
+
+## Terminal Emulator
+
+Rex (https://www.superlogical.com/rex) is the daily driver for terminal use. We are actively learning how to use Rex better. Be on the lookout for better ways to incorporate Rex into daily workflows.
+
+Ghostty is our back-up or alternative terminal emulator.
