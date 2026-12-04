@@ -83,7 +83,7 @@ fi
 # Global NPM packages
 npm_packages=(
     @agentclientprotocol/claude-agent-acp
-    intelephense
+    # intelephense   # I don't use PHP anymore
 )
 
 printf "\nInstalling global npm packages"
