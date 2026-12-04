@@ -1,3 +1,5 @@
+#+TITLE: dotfiles
+
 * Usage
 
   Install Homebrew, ghostty, and fish. In ghostty, set fish as the default

@@ -323,6 +323,12 @@
               ([C-tab] . bicycle-cycle)
               ([S-tab] . bicycle-cycle-global)))
 
+;;;; browse-at-remote
+
+(use-package browse-at-remote
+  :ensure t
+  :bind ("C-h g" . browse-at-remote))
+
 ;;;; csv-mode
 
 (use-package csv-mode)
