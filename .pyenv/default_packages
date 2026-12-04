@@ -1,5 +1,0 @@
-pip >= 23.3
-setuptools >= 58.2.0
-debugpy
-black
-isort
