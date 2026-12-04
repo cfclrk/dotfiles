@@ -304,7 +304,8 @@
   :ensure (agent-shell-hq
            :host github
            :repo "SreenivasVRao/agent-shell-hq"
-           :depth nil))
+           :depth nil)
+  :bind ("C-c ." . agent-shell-hq-peek))
 
 ;;;; ansi-color
 
@@ -851,13 +852,23 @@
   :after python)
 
 (use-package python-pytest
-  ;; To run as "pytest -s", save "-s" opt to `transient-values-file'
-  :after python
-  :bind (:map python-ts-mode-map
-              ("C-t t" . python-pytest-run-def-at-point-treesit)
-              ("C-t f" . python-pytest-file)
-              ("C-t c" . python-pytest-run-class-at-point-treesit)
-              ("C-t l" . python-pytest-last-failed)))
+  :after python)
+
+(use-package pet
+  :init
+  (add-hook 'python-base-mode-hook #'pet-mode -10)
+  :config
+  ;; pet doesn't define a keymap, so define one and register it as the keymap
+  ;; for `pet-mode'. Keybindings live here (rather than in `python-ts-mode-map')
+  ;; so that other test-runner minor modes (e.g. for Pants or Bazel projects)
+  ;; can own the same keys.
+  (defvar-keymap pet-mode-map
+    "C-t t" #'python-pytest-run-def-at-point-treesit
+    "C-t f" #'python-pytest-file
+    "C-t c" #'python-pytest-run-class-at-point-treesit
+    "C-t l" #'python-pytest-last-failed)
+
+  (add-to-list 'minor-mode-map-alist (cons 'pet-mode pet-mode-map)))
 
 ;;;; SQL
 
