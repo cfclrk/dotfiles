@@ -3,6 +3,7 @@ tap "clojure-lsp/brew", trusted: true
 
 brew "1password-cli"
 brew "awscli"
+brew "cljfmt"
 brew "clojure-lsp/brew/clojure-lsp-native"
 brew "coreutils"
 brew "fd"

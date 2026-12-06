@@ -7,7 +7,7 @@
 (defun my/markdown-mode-hook ()
   "Init hook for markdown-mode."
   (message "Running my/markdown-mode-hook, setting fill-column to 90")
-  (setq fill-column 90
+  (setq fill-column 100
         visual-fill-column-center-text t))
 
 (defun my/markdown-toggle-view-mode ()

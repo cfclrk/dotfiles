@@ -790,7 +790,6 @@
 
 (use-package apheleia
   :config
-  (setf (alist-get 'clojure-mode apheleia-mode-alist) 'cljstyle)
   (apheleia-global-mode +1))
 
 ;;;; CSS
