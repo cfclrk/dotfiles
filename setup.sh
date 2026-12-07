@@ -80,6 +80,13 @@ if [[ ! -d ~/.tmux/plugins/tpm ]]; then
     git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 fi
 
+# Rust (rustup). ~/.cargo/bin is already on PATH via .zprofile and config.fish.
+if [[ ! -x ~/.cargo/bin/rustup ]]; then
+    echo "rustup is not installed. Installing!"
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+        | sh -s -- -y --no-modify-path
+fi
+
 # Global NPM packages
 npm_packages=(
     @agentclientprotocol/claude-agent-acp
