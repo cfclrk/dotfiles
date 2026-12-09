@@ -1,7 +1,6 @@
 tap "hashicorp/tap", trusted: true
 tap "clojure-lsp/brew", trusted: true
 
-brew "1password-cli"
 brew "awscli"
 brew "cljfmt"
 brew "clojure-lsp/brew/clojure-lsp-native"
@@ -15,6 +14,7 @@ brew "go"
 brew "gnupg"
 brew "gnutls"
 brew "hashicorp/tap/terraform"
+brew "hashicorp/tap/terraform-ls"
 brew "jq"
 brew "make"
 brew "node"
@@ -31,6 +31,7 @@ brew "typescript-language-server"
 brew "uv"
 brew "xmlstarlet"
 
+cask "1password-cli"
 cask "font-roboto-mono"
 
 # Downloads a .pkg file in to $(brew --prefix)/Caskroom/basictex/, need to
