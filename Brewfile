@@ -1,9 +1,10 @@
-tap "hashicorp/tap", trusted: true
-tap "clojure-lsp/brew", trusted: true
+tap "hashicorp/tap"
+tap "clojure-lsp/brew"
+tap "oakmac/tap"
 
 brew "awscli"
 brew "cljfmt"
-brew "clojure-lsp/brew/clojure-lsp-native"
+brew "clojure-lsp/brew/clojure-lsp-native", trusted: true
 brew "coreutils"
 brew "fd"
 brew "fish"
@@ -13,8 +14,8 @@ brew "git"
 brew "go"
 brew "gnupg"
 brew "gnutls"
-brew "hashicorp/tap/terraform"
-brew "hashicorp/tap/terraform-ls"
+brew "hashicorp/tap/terraform", trusted: true
+brew "hashicorp/tap/terraform-ls", trusted: true
 brew "jq"
 brew "make"
 brew "node"
@@ -23,8 +24,10 @@ brew "pandoc"
 brew "pinentry-mac"
 brew "pgformatter"
 brew "rg"
+brew "ruff"
 brew "shellcheck"
 brew "sqlfluff"
+brew "oakmac/tap/standard-clj", trusted: true
 brew "tmux"
 brew "tree"
 brew "typescript-language-server"
