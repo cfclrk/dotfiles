@@ -314,6 +314,21 @@
   ;; Interpret ANSI color codes in compilation buffer
   :hook (compilation-filter . ansi-color-compilation-filter))
 
+;;;; aphelia
+
+(use-package apheleia
+  :config
+  ;; Clojure
+  (setf (alist-get 'standard-clj apheleia-formatters) '("standard-clj" "fix" "-"))
+  (setf (alist-get 'clojure-mode apheleia-mode-alist) 'standard-clj)
+  (setf (alist-get 'clojure-ts-mode apheleia-mode-alist) 'standard-clj)
+
+  ;; Python
+  (setf (alist-get 'python-mode apheleia-mode-alist) '(ruff-isort ruff))
+  (setf (alist-get 'python-ts-mode apheleia-mode-alist) '(ruff-isort ruff))
+
+  (apheleia-global-mode +1))
+
 ;;;; bicycle
 
 (use-package bicycle
@@ -748,8 +763,9 @@
                ("S-SPC" . just-one-space)))
   :custom
   (clojure-indent-style 'fixed)
-  (clojure-docstring-fill-prefix-width 3) ; Was 2
-  )
+
+  ;; Was 2
+  (clojure-docstring-fill-prefix-width 3))
 
 (use-package cider
   :bind ((:map cider-mode-map
@@ -787,10 +803,6 @@
 
   ;; Automatically save files before they are loaded in the repl
   (cider-save-file-on-load t))
-
-(use-package apheleia
-  :config
-  (apheleia-global-mode +1))
 
 ;;;; CSS
 
@@ -848,13 +860,6 @@
   :hook (python-ts-mode . (lambda ()
                             (require 'lsp-pyright)
                             (lsp-deferred))))
-
-;; Code formatter
-(use-package python-black)
-
-;; Sort imports
-(use-package python-isort
-  :after python)
 
 (use-package python-pytest
   :after python)
