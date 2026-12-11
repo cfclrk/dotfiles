@@ -1,5 +1,8 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
+# Setting XDG_CONFIG_HOME makes more programs use it
+export XDG_CONFIG_HOME="$HOME/.config"
+
 # In zsh, path is an array version of $PATH
 path=($HOME/bin
       $HOME/.local/bin
