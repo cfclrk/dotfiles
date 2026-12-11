@@ -318,11 +318,6 @@
 
 (use-package apheleia
   :config
-  ;; Clojure
-  (setf (alist-get 'standard-clj apheleia-formatters) '("standard-clj" "fix" "-"))
-  (setf (alist-get 'clojure-mode apheleia-mode-alist) 'standard-clj)
-  (setf (alist-get 'clojure-ts-mode apheleia-mode-alist) 'standard-clj)
-
   ;; Python
   (setf (alist-get 'python-mode apheleia-mode-alist) '(ruff-isort ruff))
   (setf (alist-get 'python-ts-mode apheleia-mode-alist) '(ruff-isort ruff))
