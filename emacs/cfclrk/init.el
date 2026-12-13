@@ -473,37 +473,10 @@
          (:map magit-diff-section-map
                ("<M-return>" . magit-diff-visit-worktree-file-other-window)))
   :config
-  ;; Set `magit-refresh-verbose' to view what takes longest in loading magit
+  ;; Set `magit-refresh-verbose' to view what takes longest when loading magit
   ;; buffers
   (remove-hook 'magit-status-headers-hook 'magit-insert-tags-header)
   (remove-hook 'magit-refs-sections-hook 'magit-insert-tags)
-
-  (defun my/magit-prune-and-cleanup ()
-    "Fetch with prune, checkout default branch, and delete branches without upstream."
-    (interactive)
-    (transient-quit-one)
-    (message "Running my/magit-prune-and-cleanup")
-    (magit-git "fetch" "--all" "--prune" "--force")
-    (magit-checkout (magit-main-branch))
-    (magit-git "pull")
-
-    ;; Delete branches without upstream
-    (let ((branches (magit-list-local-branch-names)))
-      (dolist (branch branches)
-        (unless (magit-get-upstream-branch branch)
-          (let* ((cmd "gh pr list --state merged --json headRefName | jq -r '.[].headRefName' | grep %s")
-                 (gh-output (shell-command-to-string (format cmd (shell-quote-argument branch)))))
-            (if (string= branch (string-trim gh-output))
-                (progn
-                  (message "Branch %s was merged on GitHub, deleting" branch)
-                  (magit-run-git "branch" "-D" branch))
-              (when (y-or-n-p (format "Branch %s is unmerged. Force delete? " branch))
-                (magit-run-git "branch" "-D" branch)))))))
-
-    (message "my/magit-prune-and-cleanup completed"))
-
-  (transient-append-suffix 'magit-fetch "a"
-    '("f" "Prune and cleanup" my/magit-prune-and-cleanup))
 
   :custom
   (magit-diff-refine-hunk 'all)
