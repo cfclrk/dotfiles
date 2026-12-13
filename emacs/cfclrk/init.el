@@ -857,23 +857,16 @@
                             (lsp-deferred))))
 
 (use-package python-pytest
-  :after python)
+  :after python
+  :bind (:map python-base-mode-map
+              ("C-t t" . python-pytest-run-def-at-point-treesit)
+              ("C-t f" . python-pytest-file)
+              ("C-t c" . python-pytest-run-class-at-point-treesit)
+              ("C-t l" . python-pytest-last-failed)))
 
 (use-package pet
   :init
-  (add-hook 'python-base-mode-hook #'pet-mode -10)
-  :config
-  ;; pet doesn't define a keymap, so define one and register it as the keymap
-  ;; for `pet-mode'. Keybindings live here (rather than in `python-ts-mode-map')
-  ;; so that other test-runner minor modes (e.g. for Pants or Bazel projects)
-  ;; can own the same keys.
-  (defvar-keymap pet-mode-map
-    "C-t t" #'python-pytest-run-def-at-point-treesit
-    "C-t f" #'python-pytest-file
-    "C-t c" #'python-pytest-run-class-at-point-treesit
-    "C-t l" #'python-pytest-last-failed)
-
-  (add-to-list 'minor-mode-map-alist (cons 'pet-mode pet-mode-map)))
+  (add-hook 'python-base-mode-hook #'pet-mode -10))
 
 ;;;; SQL
 
