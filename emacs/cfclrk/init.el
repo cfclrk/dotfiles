@@ -736,6 +736,14 @@
   (clojure-docstring-fill-prefix-width 3))
 
 (use-package cider
+  ;; Use my fork, which adds Pants support. Keep the official repo as the
+  ;; "upstream" remote so I can pull in new upstream changes.
+  :ensure (cider
+           :host github
+           :repo "cfclrk/cider"
+           :branch "cfclrk-pants"
+           :remotes ("origin"
+                     ("upstream" :repo "clojure-emacs/cider")))
   :bind ((:map cider-mode-map
                ("C-c C-c" . cider-pprint-eval-defun-at-point)
                ("C-j" . cider-pprint-eval-last-sexp-to-comment)
