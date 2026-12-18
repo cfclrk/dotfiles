@@ -816,18 +816,10 @@
     ;; Restart whitespace-mode so that it properly uses `fill-column'
     (whitespace-mode -1)
     (whitespace-mode +1))
-
-  :hook (python-ts-mode . my/python-mode-hook)
+  :hook ((python-base-mode . my/python-mode-hook)
+         (python-base-mode . lsp-deferred))
   :config
   (setq treesit-font-lock-level 4))
-
-;; LSP using the pyright language server
-(use-package lsp-pyright
-  :after lsp-mode
-  :init (setq lsp-pyright-multi-root nil)
-  :hook (python-ts-mode . (lambda ()
-                            (require 'lsp-pyright)
-                            (lsp-deferred))))
 
 (use-package python-pytest
   :after python
