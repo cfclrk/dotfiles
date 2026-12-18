@@ -30,13 +30,11 @@ brew "sqlfluff"
 brew "oakmac/tap/standard-clj", trusted: true
 brew "tmux"
 brew "tree"
+brew "ty"
 brew "typescript-language-server"
 brew "uv"
 brew "xmlstarlet"
 
 cask "1password-cli"
-cask "font-roboto-mono"
-
-# Downloads a .pkg file in to $(brew --prefix)/Caskroom/basictex/, need to
-# manually run it
 cask "basictex"
+cask "font-roboto-mono"
