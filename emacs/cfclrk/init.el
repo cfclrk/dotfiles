@@ -848,7 +848,7 @@
 (use-package sqlformat
   :config
   (setq sqlformat-command 'sqlfluff
-        sqlformat-args '("--dialect" "mysql"))
+        sqlformat-args '("--dialect" "postgres"))
   ;; (setq sqlformat-command 'sqlfluff
   ;;       sqlformat-args '("--dialect" "postgres"))
   ;; (setq sqlformat-command 'sqlfluff

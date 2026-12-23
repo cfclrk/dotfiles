@@ -124,5 +124,11 @@ before running all tests."
   (with-output-to-temp-buffer "*elisp-out*"
     (princ (eval-last-sexp nil))))
 
+(defun my/remove-trailing-commas ()
+  "Remove commas at the ends of lines in the current buffer."
+  (interactive)
+  (save-excursion
+    (replace-regexp-in-region ",+[ \t]*$" "" (point-min) (point-max))))
+
 (provide 'init-functions)
 ;;; init-functions.el ends here
