@@ -318,10 +318,9 @@
 
 (use-package apheleia
   :config
-  ;; Python
-  (setf (alist-get 'python-mode apheleia-mode-alist) '(ruff-isort ruff))
+  (setf (alist-get 'python-mode    apheleia-mode-alist) '(ruff-isort ruff))
   (setf (alist-get 'python-ts-mode apheleia-mode-alist) '(ruff-isort ruff))
-
+  (setf (alist-get 'sql-mode       apheleia-mode-alist) 'sqlfluff)
   (apheleia-global-mode +1))
 
 ;;;; bicycle
@@ -840,22 +839,6 @@
 (use-package pet
   :init
   (add-hook 'python-base-mode-hook #'pet-mode -10))
-
-;;;; SQL
-
-;; This doesn't work, even though "sqlfluff format --dialect snowflake
-;; <file>.sql" does. Need to figure this out.
-(use-package sqlformat
-  :config
-  (setq sqlformat-command 'sqlfluff
-        sqlformat-args '("--dialect" "postgres"))
-  ;; (setq sqlformat-command 'sqlfluff
-  ;;       sqlformat-args '("--dialect" "postgres"))
-  ;; (setq sqlformat-command 'sqlfluff
-  ;;       sqlformat-args '("--dialect" "snowflake"))
-  ;; (setq sqlformat-command 'pgformatter
-  ;;       sqlformat-args '("-s2" "-g"))
-  )
 
 ;;;; Typescript
 
